@@ -81,13 +81,6 @@ SECTIONS = [
                 "links": [("الدعوة", "https://yasmin-youssef-invite.vercel.app/", True),
                           ("لوحة الزيارات", "https://yasmin-youssef-invite.vercel.app/dashboard/", False)],
             },
-            {
-                "name": "عيد ميلاد يوكا",
-                "alias": "يوكا عيد ميلاد هدية موقع مناسبة birthday yoka",
-                "desc": "موقع عيد ميلاد يوكا: هدية بتفتح على تورتة ورسالة وحكايتنا وعداد لليوم.",
-                "img": "yoka.jpg",
-                "links": [("الموقع", "https://yoka-birthday.vercel.app/", True)],
-            },
         ],
     },
     {
