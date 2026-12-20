@@ -65,6 +65,13 @@ a{color:inherit}
 }
 .search .clear:hover{background:var(--soft);color:var(--accent)}
 
+.lock{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;text-decoration:none;
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;
+  padding:7px 12px;font-size:.82rem;transition:border-color .15s,color .15s,background .15s;
+}
+.lock:hover{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+
 /* ---------- hero ---------- */
 .hero{padding:56px 24px 8px}
 .hero h1{
@@ -152,6 +159,8 @@ a{color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:760px){
   .topbar-inner{flex-wrap:wrap;gap:12px;min-height:auto;padding-top:12px}
+  .lock span{display:none}
+  .lock{padding:8px 10px}
   .search{max-width:none;width:100%;margin-inline-start:0}
   .hero{padding-top:36px}
   .grid{grid-template-columns:1fr;gap:18px}

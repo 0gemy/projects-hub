@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/hub" },
+    { "source": "/lock", "destination": "/api/logout" },
+    { "source": "/media/:p*", "destination": "/api/media?p=:p*" }
+  ],
+  "functions": {
+    "api/media.js": { "includeFiles": "media/**" }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
