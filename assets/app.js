@@ -33,19 +33,21 @@
     var section = card.closest('.section');
     var sectionTitle = section ? (section.getAttribute('data-title') || '') : '';
     var links = Array.prototype.slice.call(card.querySelectorAll('.card-links a')).map(function (a, i) {
+      var label = a.getAttribute('data-label') || a.textContent.trim();
+      var kw = a.getAttribute('data-keywords') || '';
       return {
         href: a.getAttribute('href'),
-        label: a.getAttribute('data-label') || a.textContent.trim(),
-        primary: a.classList.contains('primary'),
-        order: i
+        label: label,
+        order: i,
+        haystack: norm(label + ' ' + kw)
       };
     });
-    var haystack = norm([name, alias, desc, sectionTitle, links.map(function (l) { return l.label; }).join(' ')].join(' '));
-    return { card: card, index: index, name: name, section: section, links: links, haystack: haystack };
+    var projectText = norm([name, alias, desc, sectionTitle].join(' '));
+    return { card: card, index: index, name: name, section: section, links: links, projectText: projectText };
   });
 
-  function matches(item, tokens) {
-    return tokens.every(function (t) { return item.haystack.indexOf(t) !== -1; });
+  function matches(text, tokens) {
+    return tokens.every(function (t) { return text.indexOf(t) !== -1; });
   }
 
   function render(query) {
@@ -65,14 +67,18 @@
     var projectHits = 0;
 
     items.forEach(function (it) {
-      var hit = matches(it, tokens);
+      var projectMatch = matches(it.projectText, tokens);
+      var matchedLinks = it.links.filter(function (l) { return matches(l.haystack, tokens); });
+      var hit = projectMatch || matchedLinks.length > 0;
+
       it.card.hidden = !hit;
-      if (hit) {
-        projectHits++;
-        it.links.forEach(function (l) {
-          rows.push({ href: l.href, label: l.label, project: it.name, order: it.index * 10 + l.order, primary: l.primary });
-        });
-      }
+      if (!hit) return;
+
+      projectHits++;
+      var shown = projectMatch ? it.links : matchedLinks;
+      shown.forEach(function (l) {
+        rows.push({ href: l.href, label: l.label, project: it.name, order: it.index * 10 + l.order });
+      });
     });
 
     sections.forEach(function (s) {
@@ -108,7 +114,6 @@
       ? rows.length + ' رابط في ' + projectHits + ' مشروع'
       : '';
     results.hidden = false;
-    results.setAttribute('aria-label', 'نتائج البحث');
   }
 
   var timer = null;

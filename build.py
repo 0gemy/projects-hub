@@ -105,6 +105,17 @@ SECTIONS = [
     },
 ]
 
+KEYWORDS = {
+    "لوحة التحكم": "داشبورد dashboard admin لوحة تحكم ادارة إدارة",
+    "لوحة الزيارات": "داشبورد dashboard زوار زيارات visits",
+    "صفحة التحميل": "تحميل download apk تنزيل نزل",
+    "الموقع": "الموقع site website سايت",
+    "اللعبة": "لعبة game اللعبة",
+    "الدعوة": "دعوة invite invitation",
+    "البورتفوليو": "بورتفوليو portfolio سيرة ذاتية",
+    "النسخة الجديدة": "نسخة جديدة new portfolio",
+}
+
 projects_total = sum(len(s["projects"]) for s in SECTIONS)
 links_total = sum(len(p["links"]) for s in SECTIONS for p in s["projects"])
 
@@ -119,8 +130,8 @@ for s in SECTIONS:
     for p in s["projects"]:
         first = next((l for l in p["links"] if l[2]), p["links"][0])
         links = "\n".join(
-            '              <a class="btn{cls}" href="{href}" target="_blank" rel="noopener" data-label="{label}">{label}<span class="arrow" aria-hidden="true">\u2197</span></a>'.format(
-                cls=" primary" if prim else "", href=esc(href), label=esc(label))
+            '              <a class="btn{cls}" href="{href}" target="_blank" rel="noopener" data-label="{label}" data-keywords="{kw}">{label}<span class="arrow" aria-hidden="true">\u2197</span></a>'.format(
+                cls=" primary" if prim else "", href=esc(href), label=esc(label), kw=esc(KEYWORDS.get(label, "")))
             for label, href, prim in p["links"])
         cards.append(
 '''        <article class="card" data-name="{name}" data-alias="{alias}">
