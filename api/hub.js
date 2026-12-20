@@ -117,7 +117,10 @@ function loginPage(error) {
   h1{margin:0 0 6px;font-size:1.3rem;font-weight:600}
   .note{margin:0 0 18px;color:#6f6b67;font-size:.9rem}
   .err{margin:0 0 16px;padding:9px 12px;border-radius:10px;background:#f7eceb;color:#8d1f2d;font-size:.87rem;border:1px solid #eed9d6}
-  label{display:block;font-size:.85rem;color:#3a393d;margin-bottom:6px}
+  label,.label{display:block;font-size:.85rem;color:#3a393d;margin-bottom:6px}
+  .fixed-mail{height:46px;display:flex;align-items:center;border:1px solid #ece7e0;border-radius:11px;
+    background:#f7f5f2;padding:0 14px;font-size:.95rem;color:#3a393d;font-family:ui-monospace,Menlo,monospace}
+  .fixed-mail::after{content:"مش هيتغير";margin-inline-start:auto;font-family:'PlexAr',sans-serif;font-size:.72rem;color:#9a958f}
   input{width:100%;height:46px;border:1px solid #e6e1da;border-radius:11px;background:#fff;padding:0 14px;
     font:inherit;font-size:.95rem;color:#17171a;outline:none;transition:border-color .15s,box-shadow .15s}
   input:focus{border-color:#8d1f2d;box-shadow:0 0 0 3px rgba(141,31,45,.08)}
@@ -137,12 +140,13 @@ function loginPage(error) {
     <h1>تسجيل الدخول</h1>
     ${message}
     <div class="field">
-      <label for="email">الإيميل</label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="username" required>
+      <span class="label">الإيميل</span>
+      <div class="fixed-mail" dir="ltr">${esc(OWNER_EMAIL)}</div>
+      <input type="hidden" name="email" value="${esc(OWNER_EMAIL)}">
     </div>
     <div class="field">
       <label for="password">الباسورد</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
     </div>
     <button type="submit">دخول</button>
     <p class="foot">الجلسة بتفضل مفتوحة 30 يوم على الجهاز ده.</p>
