@@ -57,6 +57,7 @@ a{color:inherit}
 }
 .search input::placeholder{color:#9a958f}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(141,31,45,.08)}
+.search .clear[hidden]{display:none}
 .search .clear{
   position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);
   border:0;background:transparent;color:var(--muted);cursor:pointer;

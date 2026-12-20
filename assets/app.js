@@ -46,6 +46,12 @@
     return { card: card, index: index, name: name, section: section, links: links, projectText: projectText };
   });
 
+  function plural(n, one, two, many) {
+    if (n === 1) return one + ' واحد';
+    if (n === 2) return two;
+    return n + ' ' + many;
+  }
+
   function matches(text, tokens) {
     return tokens.every(function (t) { return text.indexOf(t) !== -1; });
   }
@@ -110,9 +116,7 @@
     });
 
     noResults.hidden = rows.length > 0;
-    resultsCount.textContent = rows.length
-      ? rows.length + ' رابط في ' + projectHits + ' مشروع'
-      : '';
+    resultsCount.textContent = rows.length ? plural(rows.length, 'رابط', 'رابطان', 'روابط') + ' في ' + plural(projectHits, 'مشروع', 'مشروعين', 'مشاريع') : '';
     results.hidden = false;
   }
 
