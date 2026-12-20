@@ -1,7 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
-const { SECTIONS, KEYWORDS } = require('./data');
+const { SECTIONS, KEYWORDS } = require('../lib/data');
 
 const COOKIE = 'hub_session';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days, so he is not typing it every visit

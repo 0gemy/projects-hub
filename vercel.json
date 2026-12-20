@@ -1,8 +1,9 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/api/hub" },
-    { "source": "/lock", "destination": "/api/logout" },
-    { "source": "/media/:p*", "destination": "/api/media?p=:p*" }
+  "routes": [
+    { "src": "/media/(.*)", "dest": "/api/media?p=$1" },
+    { "src": "/lock", "dest": "/api/logout" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/api/hub" }
   ],
   "functions": {
     "api/media.js": { "includeFiles": "media/**" }
