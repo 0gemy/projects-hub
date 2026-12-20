@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEMY — مركز المشاريع</title>
+<meta name="description" content="كل مشاريع GEMY في مكان واحد: التطبيقات والمواقع والألعاب والدعوات، مع روابط الموقع وصفحة التحميل ولوحة التحكم لكل مشروع.">
+<meta name="theme-color" content="#8d1f2d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">G</span>
+      <span class="brand-text"><strong>GEMY</strong><span class="brand-sub">مركز المشاريع</span></span>
+    </div>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <label class="sr" for="q">ابحث في المشاريع والروابط</label>
+      <input id="q" type="text" inputmode="search" autocomplete="off" placeholder="ابحث باسم المشروع أو الرابط… جيمي فايل، داشبورد، تحميل">
+      <button id="clearBtn" class="clear" type="button" aria-label="مسح البحث" hidden>&times;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>كل مشاريعي في مكان واحد</h1>
+    <p>10 مشاريع و16 رابط — الموقع، صفحة التحميل، ولوحة التحكم لكل واحد. ابحث أو اختار القسم وادخل على طول.</p>
+    <div class="stats">
+      <span>10 مشاريع</span>
+      <span>16 رابط</span>
+      <span>5 أقسام</span>
+    </div>
+  </section>
+
+  <nav class="chips wrap" aria-label="أقسام المشاريع">
+        <a href="#apps">تطبيقات</a>
+        <a href="#sites">مواقع</a>
+        <a href="#games">ألعاب</a>
+        <a href="#events">دعوات ومناسبات</a>
+        <a href="#personal">شخصي</a>
+  </nav>
+
+  <section class="results wrap" id="results" hidden>
+    <div class="results-box">
+      <div class="results-head"><span id="resultsCount"></span><span>اضغط Enter لفتح أول نتيجة</span></div>
+      <ul class="results-list" id="resultsList"></ul>
+      <p class="no-results" id="noResults" hidden>مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «تحميل» أو «داشبورد».</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+      <section class="section" id="apps" data-title="تطبيقات" aria-labelledby="apps-h">
+        <div class="section-head">
+          <h2 id="apps-h">تطبيقات</h2>
+          <span class="count">2</span>
+          <span class="hint">تطبيقات أندرويد بتتثبت على الموبايل</span>
+        </div>
+        <div class="grid">
+        <article class="card" data-name="G Downloading" data-alias="جي داونلودينج جي داونلودنج تطبيق تحميل فيديو يوتيوب تيك توك انستجرام فيسبوك اندرويد apk downloader">
+          <a class="thumb" href="https://gdownloading.vercel.app/download" target="_blank" rel="noopener" aria-label="G Downloading">
+            <img src="assets/img/gdownloading.jpg" alt="صورة من G Downloading" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">G Downloading</h3>
+            <p class="card-desc">تطبيق أندرويد بيحمّل فيديو من أي منصة بجودات لحد 4K، ويحوّل الصيغ، وبدون إعلانات.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://gdownloading.vercel.app/download" target="_blank" rel="noopener" data-label="صفحة التحميل">صفحة التحميل<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://gdownloading.vercel.app/admin.html" target="_blank" rel="noopener" data-label="لوحة التحكم">لوحة التحكم<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-name="NetControl" data-alias="نيت كنترول نيتكونترول راوتر راوترك واي فاي شبكة باسورد اجهزة تطبيق اندرويد router apk">
+          <a class="thumb" href="https://netcontrol-app.vercel.app/" target="_blank" rel="noopener" aria-label="NetControl">
+            <img src="assets/img/netcontrol.jpg" alt="صورة من NetControl" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">NetControl</h3>
+            <p class="card-desc">تطبيق بيتحكم في راوتر البيت من الموبايل: اسم الشبكة والباسورد والأجهزة المتصلة.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://netcontrol-app.vercel.app/" target="_blank" rel="noopener" data-label="صفحة التحميل">صفحة التحميل<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="section" id="sites" data-title="مواقع" aria-labelledby="sites-h">
+        <div class="section-head">
+          <h2 id="sites-h">مواقع</h2>
+          <span class="count">4</span>
+          <span class="hint">مواقع شغالة على النت</span>
+        </div>
+        <div class="grid">
+        <article class="card" data-name="GEMY FILES" data-alias="جيمي فايل جيمي فايلز جيمى فايل ملفات ملف رفع تنزيل تخزين سايت files">
+          <a class="thumb" href="https://gemy-files.vercel.app/" target="_blank" rel="noopener" aria-label="GEMY FILES">
+            <img src="assets/img/gemyfiles.jpg" alt="صورة من GEMY FILES" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">GEMY FILES</h3>
+            <p class="card-desc">موقع ملفاتي الخاص: برفع فيه أي ملف وأنزّله من الموبايل أو اللابتوب، وفيه مجلدات مقفولة بكلمة سر.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://gemy-files.vercel.app/" target="_blank" rel="noopener" data-label="الموقع">الموقع<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-name="الصحة والسلامة" data-alias="الإسعافات الأولية اسعافات اولية موقع صحة سلامة مساعد ذكي دروس اختبارات مستشفى first aid">
+          <a class="thumb" href="https://first-aid-v2.vercel.app/" target="_blank" rel="noopener" aria-label="الصحة والسلامة">
+            <img src="assets/img/firstaid.jpg" alt="صورة من الصحة والسلامة" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">الصحة والسلامة</h3>
+            <p class="card-desc">موقع إسعافات أولية بالعربي: دروس واختبارات، مساعد ذكي بيجاوب بأي صيغة، وحساب بيحفظ تقدمك.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://first-aid-v2.vercel.app/" target="_blank" rel="noopener" data-label="الموقع">الموقع<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://first-aid-v2.vercel.app/admin.html" target="_blank" rel="noopener" data-label="لوحة التحكم">لوحة التحكم<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-name="Black Wins" data-alias="بلاك وينز بلاك وين منيو مطعم مشويات اوردر طلب واتساب menu restaurant">
+          <a class="thumb" href="https://black-wins.vercel.app/" target="_blank" rel="noopener" aria-label="Black Wins">
+            <img src="assets/img/blackwins.jpg" alt="صورة من Black Wins" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">Black Wins</h3>
+            <p class="card-desc">منيو رقمي لمطعم Black Wins: تختار الأكل، تحدد الفرع، والطلب يروح على واتساب جاهز.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://black-wins.vercel.app/" target="_blank" rel="noopener" data-label="الموقع">الموقع<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://black-wins.vercel.app/admin.html" target="_blank" rel="noopener" data-label="لوحة التحكم">لوحة التحكم<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-name="النمير" data-alias="النمير دهانات بحرية تشطيب منازل الوان منتجات alnamir paints">
+          <a class="thumb" href="https://0gemy.github.io/alnamir/" target="_blank" rel="noopener" aria-label="النمير">
+            <img src="assets/img/alnamir.jpg" alt="صورة من النمير" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">النمير</h3>
+            <p class="card-desc">موقع منتجات دهانات النمير البحرية وتشطيب المنازل، والعميل بيسأل عن السعر على واتساب.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://0gemy.github.io/alnamir/" target="_blank" rel="noopener" data-label="الموقع">الموقع<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="section" id="games" data-title="ألعاب" aria-labelledby="games-h">
+        <div class="section-head">
+          <h2 id="games-h">ألعاب</h2>
+          <span class="count">1</span>
+          <span class="hint">ألعاب شغالة على الموبايل والكمبيوتر</span>
+        </div>
+        <div class="grid">
+        <article class="card" data-name="Turbo Kids" data-alias="تيربو كيدز تيبربو كيدز اللعبة لعبة اطفال تعليمية حروف عربي انجليزي عربيات جراج turbokids game">
+          <a class="thumb" href="https://turbokids.dpdns.org/" target="_blank" rel="noopener" aria-label="Turbo Kids">
+            <img src="assets/img/turbokids.jpg" alt="صورة من Turbo Kids" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">Turbo Kids</h3>
+            <p class="card-desc">لعبة تعليمية للأطفال: حروف وكلمات وأرقام في سباق ثلاثي الأبعاد، مع جراج وعربيات وجوايز يومية.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://turbokids.dpdns.org/" target="_blank" rel="noopener" data-label="اللعبة">اللعبة<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://turbokids.vercel.app/admin.html" target="_blank" rel="noopener" data-label="لوحة التحكم">لوحة التحكم<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="section" id="events" data-title="دعوات ومناسبات" aria-labelledby="events-h">
+        <div class="section-head">
+          <h2 id="events-h">دعوات ومناسبات</h2>
+          <span class="count">2</span>
+          <span class="hint">دعوات ومناسبات اتعملت مخصوص</span>
+        </div>
+        <div class="grid">
+        <article class="card" data-name="ياسمين ويوسف" data-alias="دعوة خطوبة ياسمين ويوسف فرح مناسبة invitation engagement yasmin youssef">
+          <a class="thumb" href="https://yasmin-youssef-invite.vercel.app/" target="_blank" rel="noopener" aria-label="ياسمين ويوسف">
+            <img src="assets/img/yasmin.jpg" alt="صورة من ياسمين ويوسف" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">ياسمين ويوسف</h3>
+            <p class="card-desc">دعوة خطوبة تفاعلية بتفتح بالفراشة، فيها معاد الحفل والمكان والعداد.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://yasmin-youssef-invite.vercel.app/" target="_blank" rel="noopener" data-label="الدعوة">الدعوة<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://yasmin-youssef-invite.vercel.app/dashboard/" target="_blank" rel="noopener" data-label="لوحة الزيارات">لوحة الزيارات<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-name="عيد ميلاد يوكا" data-alias="يوكا عيد ميلاد هدية موقع مناسبة birthday yoka">
+          <a class="thumb" href="https://yoka-birthday.vercel.app/" target="_blank" rel="noopener" aria-label="عيد ميلاد يوكا">
+            <img src="assets/img/yoka.jpg" alt="صورة من عيد ميلاد يوكا" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">عيد ميلاد يوكا</h3>
+            <p class="card-desc">موقع عيد ميلاد يوكا: هدية بتفتح على تورتة ورسالة وحكايتنا وعداد لليوم.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://yoka-birthday.vercel.app/" target="_blank" rel="noopener" data-label="الموقع">الموقع<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="section" id="personal" data-title="شخصي" aria-labelledby="personal-h">
+        <div class="section-head">
+          <h2 id="personal-h">شخصي</h2>
+          <span class="count">1</span>
+          <span class="hint">شغلي الشخصي</span>
+        </div>
+        <div class="grid">
+        <article class="card" data-name="البورتفوليو" data-alias="بورتفوليو بروتوفوليو portfolio سيرة ذاتية اعمالي مشاريعي الواجهات front end gemy proffoluo">
+          <a class="thumb" href="https://proffoluo2.vercel.app/" target="_blank" rel="noopener" aria-label="البورتفوليو">
+            <img src="assets/img/portfolio.jpg" alt="صورة من البورتفوليو" loading="lazy" width="1200" height="675">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">البورتفوليو</h3>
+            <p class="card-desc">بورتفوليو الواجهات الأمامية بتاعي، بالعربي والإنجليزي، مع المشاريع والسي في.</p>
+            <div class="card-links">
+              <a class="btn primary" href="https://proffoluo2.vercel.app/" target="_blank" rel="noopener" data-label="البورتفوليو">البورتفوليو<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://0gemy.github.io/gemy-portfolio/" target="_blank" rel="noopener" data-label="النسخة الجديدة">النسخة الجديدة<span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span><strong>GEMY</strong> — مركز المشاريع · 10 مشاريع و16 رابط</span>
+    <span>كل الروابط بتفتح في تاب جديد</span>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
