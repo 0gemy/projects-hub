@@ -42,8 +42,12 @@
         haystack: norm(label + ' ' + kw)
       };
     });
-    var projectText = norm([name, alias, desc, sectionTitle].join(' '));
-    return { card: card, index: index, name: name, section: section, links: links, projectText: projectText };
+    var pauseNote = (card.querySelector('.pause-note') || {}).textContent || '';
+    var projectText = norm([name, alias, desc, pauseNote, sectionTitle].join(' '));
+    return {
+      card: card, index: index, name: name, section: section, links: links,
+      projectText: projectText, paused: card.getAttribute('data-paused') === '1'
+    };
   });
 
   function plural(n, one, two, many) {
@@ -81,6 +85,10 @@
       if (!hit) return;
 
       projectHits++;
+      if (it.paused) {
+        rows.push({ paused: true, label: 'متوقف مؤقتًا', project: it.name, order: it.index * 10 });
+        return;
+      }
       var shown = projectMatch ? it.links : matchedLinks;
       shown.forEach(function (l) {
         rows.push({ href: l.href, label: l.label, project: it.name, order: it.index * 10 + l.order });
@@ -95,6 +103,21 @@
     resultsList.innerHTML = '';
     rows.forEach(function (r) {
       var li = document.createElement('li');
+      if (r.paused) {
+        var wrap = document.createElement('span');
+        wrap.className = 'res-list-item';
+        var pl = document.createElement('span');
+        pl.className = 'res-paused';
+        pl.textContent = r.label;
+        var pp = document.createElement('span');
+        pp.className = 'res-proj';
+        pp.textContent = r.project;
+        wrap.appendChild(pl);
+        wrap.appendChild(pp);
+        li.appendChild(wrap);
+        resultsList.appendChild(li);
+        return;
+      }
       var a = document.createElement('a');
       a.href = r.href;
       a.target = '_blank';
@@ -116,7 +139,12 @@
     });
 
     noResults.hidden = rows.length > 0;
-    resultsCount.textContent = rows.length ? plural(rows.length, 'رابط', 'رابطان', 'روابط') + ' في ' + plural(projectHits, 'مشروع', 'مشروعين', 'مشاريع') : '';
+    var linkRows = rows.filter(function (r) { return !r.paused; }).length;
+    if (!linkRows && projectHits) {
+      resultsCount.textContent = 'مشروع متوقف مؤقتًا';
+    } else {
+      resultsCount.textContent = linkRows ? plural(linkRows, 'رابط', 'رابطان', 'روابط') + ' في ' + plural(projectHits, 'مشروع', 'مشروعين', 'مشاريع') : '';
+    }
     results.hidden = false;
   }
 

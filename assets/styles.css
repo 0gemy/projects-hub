@@ -151,6 +151,18 @@ a{color:inherit}
 .btn .arrow{font-size:.9em;opacity:.75}
 .card-linknote{margin-top:12px;font-size:.78rem;color:#9a958f}
 
+/* paused project: still shown, but nothing to open */
+.title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:.7rem;font-weight:500;color:#8a6a2f;background:#fbf4e6;border:1px solid #f0e2c6;
+  border-radius:999px;padding:1px 9px;white-space:nowrap}
+.pause-note{margin:8px 0 0;font-size:.83rem;line-height:1.6;color:#8a6a2f}
+.card.is-paused .thumb img{filter:saturate(.55) contrast(.95);opacity:.9}
+.card.is-paused:hover .thumb img{transform:none}
+.card.is-paused:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.btn.paused{background:#f7f5f2;border:1px dashed #d8d1c7;color:#8a8279;cursor:default;pointer-events:none}
+.res-paused{color:#8a6a2f;font-weight:500;font-size:.9rem}
+.res-list-item{display:flex;align-items:center;gap:12px;padding:11px 10px}
+
 /* ---------- footer ---------- */
 .footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.85rem}
 .footer-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}

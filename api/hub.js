@@ -163,17 +163,26 @@ function renderApp() {
 
   const sections = SECTIONS.map((section) => {
     const cards = section.projects.map((project) => {
+      const paused = project.paused === true;
       const first = project.links.find((l) => l.primary) || project.links[0];
-      const links = project.links.map((l) =>
-        `              <a class="btn${l.primary ? ' primary' : ''}" href="${esc(l.href)}" target="_blank" rel="noopener" data-label="${esc(l.label)}" data-keywords="${esc(KEYWORDS[l.label] || '')}">${esc(l.label)}<span class="arrow" aria-hidden="true">\u2197</span></a>`
-      ).join('\n');
-      return `        <article class="card" data-name="${esc(project.name)}" data-alias="${esc(project.alias)}">
-          <a class="thumb" href="${esc(first.href)}" target="_blank" rel="noopener" aria-label="${esc(project.name)}">
-            <img src="/media/${esc(project.img)}" alt="صورة من ${esc(project.name)}" loading="lazy" width="1200" height="675">
-          </a>
+      const thumbInner = `<img src="/media/${esc(project.img)}" alt="صورة من ${esc(project.name)}" loading="lazy" width="1200" height="675">`;
+      const thumb = paused || !first
+        ? `          <div class="thumb is-paused">${thumbInner}</div>`
+        : `          <a class="thumb" href="${esc(first.href)}" target="_blank" rel="noopener" aria-label="${esc(project.name)}">${thumbInner}</a>`;
+      const links = paused || !project.links.length
+        ? `              <span class="btn paused" aria-disabled="true">متوقف مؤقتًا</span>`
+        : project.links.map((l) =>
+            `              <a class="btn${l.primary ? ' primary' : ''}" href="${esc(l.href)}" target="_blank" rel="noopener" data-label="${esc(l.label)}" data-keywords="${esc(KEYWORDS[l.label] || '')}">${esc(l.label)}<span class="arrow" aria-hidden="true">\u2197</span></a>`
+          ).join('\n');
+      return `        <article class="card${paused ? ' is-paused' : ''}" data-name="${esc(project.name)}" data-alias="${esc(project.alias)}"${paused ? ' data-paused="1"' : ''}>
+${thumb}
           <div class="card-body">
-            <h3 class="card-title">${esc(project.name)}</h3>
+            <div class="title-row">
+              <h3 class="card-title">${esc(project.name)}</h3>
+              ${paused ? '<span class="pill">متوقف مؤقتًا</span>' : ''}
+            </div>
             <p class="card-desc">${esc(project.desc)}</p>
+            ${paused && project.pauseNote ? `<p class="pause-note">${esc(project.pauseNote)}</p>` : ''}
             <div class="card-links">
 ${links}
             </div>
